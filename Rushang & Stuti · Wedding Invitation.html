@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rushang &amp; Stuti · Wedding Invitation</title>
+<meta name="claude:search" content="A royal digital wedding invitation for Rushang and Stuti in Surat, Gujarat. A maroon and gold cover opens like a book, a tassel reveals the wedding date, and a live countdown runs. Guests swipe through function cards (Haldi, Sangeet, Jaan Prasthan, Hast Melap) with venue, dress code and map buttons, under falling rose petals.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fbf3e4;--ink:#4a1220;--maroon:#6b0f24;--gold:#b8892b;--card:#fffaf0;--soft:#7a4a52;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a0a12;--ink:#f6e9d0;--card:#3a1019;--soft:#d9c3a0;--gold:#d9a93e}}
+:root[data-theme="dark"]{--bg:#2a0a12;--ink:#f6e9d0;--card:#3a1019;--soft:#d9c3a0;--gold:#d9a93e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 0,rgba(184,137,43,.18),transparent 60%),var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow:hidden}
+#petals{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#inside{position:fixed;inset:0;z-index:2;overflow-y:auto;overflow-x:hidden;padding:calc(28px + env(safe-area-inset-top,0px)) 0 calc(40px + env(safe-area-inset-bottom,0px));text-align:center}
+h1,h2,h3,p{margin:0}
+.gold{color:var(--gold)}
+.sm{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--soft)}
+.names{font-size:clamp(2.3rem,12vw,3.4rem);font-style:italic;color:var(--maroon);line-height:1.1;margin:10px 0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .names{color:#f0c96a}}
+:root[data-theme="dark"] .names{color:#f0c96a}
+.rule{width:140px;height:1px;margin:18px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+section{padding:12px 20px;max-width:480px;margin:0 auto}
+/* cover */
+#stage{position:fixed;inset:0;z-index:10;perspective:1800px}
+#cover{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.7s cubic-bezier(.65,.05,.25,1);cursor:pointer;outline:none}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f6e3b0;padding:30px}
+.front{background:radial-gradient(circle at 50% 35%,#8a1a33,#5a0b1d 70%);box-shadow:inset 0 0 0 10px #5a0b1d,inset 0 0 0 12px #c9a227,inset 0 0 0 18px #5a0b1d,inset 0 0 0 19px #c9a227}
+.back{transform:rotateY(180deg);background:linear-gradient(90deg,#3d0713,#5a0b1d)}
+#cover .names{color:#f6e3b0;margin:6px 0}
+.tap{margin-top:26px;font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+#stage.open #cover{transform:rotateY(-180deg)}
+#stage.open .front{box-shadow:none}
+/* tassel */
+.tz{height:150px;position:relative;touch-action:none}
+#tassel{position:absolute;left:50%;top:0;width:44px;margin-left:-22px;display:flex;flex-direction:column;align-items:center;cursor:grab;touch-action:none;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+#tassel.drag{transition:none;cursor:grabbing}
+.cord{width:3px;height:70px;background:linear-gradient(var(--gold),#8a6418)}
+.knot{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0c96a,#a67a1f)}
+.fringe{width:34px;height:46px;border-radius:6px 6px 50% 50%;background:repeating-linear-gradient(90deg,var(--maroon) 0 4px,#9b1c3a 4px 7px);margin-top:-4px}
+#datewrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows 1.2s ease}
+#datewrap>div{overflow:hidden}
+#datewrap.show{grid-template-rows:1fr}
+.date{padding:10px 0 6px;opacity:0;transform:translateY(-14px);transition:all 1s .5s}
+#datewrap.show .date{opacity:1;transform:none}
+.date .big{font-size:clamp(1.8rem,9vw,2.5rem);color:var(--maroon);font-style:italic}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .date .big{color:#f0c96a}}
+:root[data-theme="dark"] .date .big{color:#f0c96a}
+/* countdown */
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.cd div{background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:12px 2px}
+.cd b{display:block;font-size:1.7rem;font-weight:normal;color:var(--maroon)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cd b{color:#f0c96a}}
+:root[data-theme="dark"] .cd b{color:#f0c96a}
+.cd span{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+/* cards */
+#track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 9% 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#track::-webkit-scrollbar{display:none}
+.card{flex:0 0 82%;max-width:360px;scroll-snap-align:center;background:var(--card);border:1px solid var(--gold);border-radius:18px;padding:22px 18px;box-shadow:0 0 0 4px var(--card),0 0 0 5px var(--gold),0 10px 24px rgba(74,18,32,.18);text-align:center}
+.card h3{font-size:1.7rem;font-style:italic;color:var(--maroon);margin:4px 0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card h3{color:#f0c96a}}
+:root[data-theme="dark"] .card h3{color:#f0c96a}
+.row{margin-top:12px}
+.row small{display:block;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+.row p{margin-top:3px;font-size:1rem;line-height:1.35}
+.sw{display:flex;gap:12px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.sw div{font-size:.65rem;color:var(--soft)}
+.sw i{display:block;width:30px;height:30px;border-radius:50%;margin:0 auto 3px;border:1px solid rgba(0,0,0,.25);box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--gold)}
+.btn{display:inline-block;margin-top:16px;padding:11px 22px;border-radius:999px;background:linear-gradient(135deg,#8a1a33,#5a0b1d);color:#f6e3b0;text-decoration:none;font-size:.9rem;letter-spacing:.08em;border:1px solid var(--gold)}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:4px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--soft);opacity:.35;transition:all .3s}
+.dots i.on{background:var(--gold);opacity:1;width:22px;border-radius:6px}
+footer{margin-top:26px;font-size:.85rem;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){#cover,#datewrap,.date,#tassel{transition-duration:.01s}.tap{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="petals"></canvas>
+
+<main id="inside">
+  <section>
+    <p class="gold" style="font-size:1.1rem">॥ श्री गणेशाय नमः ॥</p>
+    <p class="sm" style="margin-top:14px">Together with their families</p>
+    <h1 class="names">Rushang &amp; Stuti</h1>
+    <p class="sm">invite you to celebrate their wedding</p>
+    <div class="rule"></div>
+    <p class="sm">Pull the tassel</p>
+    <div class="tz"><div id="tassel" role="button" tabindex="0" aria-label="Pull the tassel to reveal the date"><i class="cord"></i><i class="knot"></i><i class="fringe"></i></div></div>
+    <div id="datewrap"><div><div class="date">
+      <p class="sm">Save the date</p>
+      <p class="big">Thursday, 28 January 2027</p>
+      <p style="margin-top:4px;color:var(--soft)">Surat, Gujarat</p>
+    </div></div></div>
+  </section>
+
+  <section>
+    <div class="rule"></div>
+    <p class="sm" id="cdlabel">Counting down to the wedding</p>
+    <div class="cd" aria-live="off"><div><b id="d">0</b><span>Days</span></div><div><b id="h">0</b><span>Hours</span></div><div><b id="m">0</b><span>Mins</span></div><div><b id="s">0</b><span>Secs</span></div></div>
+  </section>
+
+  <section style="padding-bottom:0">
+    <div class="rule"></div>
+    <h2 class="names" style="font-size:1.9rem;margin:0">The Celebrations</h2>
+    <p class="sm">Swipe to explore</p>
+  </section>
+  <div id="track"></div>
+  <div class="dots" id="dots"></div>
+
+  <footer>With love, Rushang &amp; Stuti and families</footer>
+</main>
+
+<div id="stage">
+  <div id="cover" role="button" tabindex="0" aria-label="Open the invitation">
+    <div class="face front">
+      <svg width="120" height="120" viewBox="-60 -60 120 120" aria-hidden="true" fill="none" stroke="#c9a227" stroke-width="1.2">
+        <circle r="56"/><circle r="44"/><circle r="8" fill="#c9a227"/>
+        <g id="pt"><ellipse cx="0" cy="-27" rx="7" ry="17"/></g>
+        <use href="#pt" transform="rotate(30)"/><use href="#pt" transform="rotate(60)"/><use href="#pt" transform="rotate(90)"/><use href="#pt" transform="rotate(120)"/><use href="#pt" transform="rotate(150)"/><use href="#pt" transform="rotate(180)"/><use href="#pt" transform="rotate(210)"/><use href="#pt" transform="rotate(240)"/><use href="#pt" transform="rotate(270)"/><use href="#pt" transform="rotate(300)"/><use href="#pt" transform="rotate(330)"/>
+      </svg>
+      <p class="sm" style="color:#e9cf8f;margin-top:22px">The wedding of</p>
+      <h1 class="names">Rushang<br>&amp;<br>Stuti</h1>
+      <p class="tap">Tap to open</p>
+    </div>
+    <div class="face back"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+var EVENTS=[
+{n:"Haldi",d:"Wednesday, 27 January",t:"11:00 AM",v:"The Village Rangoli Restaurant, Surat",th:"Vrindavan Vibes",dc:"Pastels, White, Green & Floral",sw:[["Pastel","#f7d9e3"],["White","#ffffff"],["Green","#6fa36b"],["Floral","#e88aa8"]]},
+{n:"Sangeet",d:"Wednesday, 27 January",t:"11:00 AM",v:"The Village Rangoli Restaurant, Surat",th:"Red Rouge",dc:"Red & Black",sw:[["Red","#b3122b"],["Black","#111111"]]},
+{n:"Jaan Prasthan",d:"Thursday, 28 January",t:"10:00 AM",v:"Bagbaan Circle, Pal, Surat",th:"Royal Affair",dc:"Royal & Traditional",sw:[["Royal blue","#2d3a8c"],["Gold","#c9a227"],["Maroon","#6b0f24"]]},
+{n:"Hast Melap",d:"Thursday, 28 January",t:"12:39 PM",v:"Rosmarinus Restro, Pal, Surat",th:"",dc:"",sw:[]}
+];
+var track=document.getElementById("track"),dots=document.getElementById("dots");
+EVENTS.forEach(function(e,i){
+ var c=document.createElement("div");c.className="card";
+ var h='<p class="sm">'+e.d+' · 2027</p><h3>'+e.n+'</h3><div class="rule" style="margin:10px auto"></div>';
+ h+='<div class="row"><small>Time</small><p>'+e.t+'</p></div>';
+ h+='<div class="row"><small>Venue</small><p>'+e.v+'</p></div>';
+ if(e.th)h+='<div class="row"><small>Theme</small><p>'+e.th+'</p></div>';
+ if(e.dc){h+='<div class="row"><small>Dress code</small><p>'+e.dc+'</p><div class="sw">'+e.sw.map(function(s){return '<div><i style="background:'+s[1]+'"></i>'+s[0]+'</div>'}).join("")+'</div></div>';}
+ h+='<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.v)+'">Open in Maps</a>';
+ c.innerHTML=h;track.appendChild(c);
+ var d=document.createElement("i");if(!i)d.className="on";dots.appendChild(d);
+});
+track.addEventListener("scroll",function(){
+ var c=track.children[0],w=c.offsetWidth+14,i=Math.round(track.scrollLeft/w);
+ [].forEach.call(dots.children,function(d,k){d.className=k===i?"on":""});
+},{passive:true});
+
+/* open cover */
+var stage=document.getElementById("stage"),cover=document.getElementById("cover"),opened=false;
+function openBook(){if(opened)return;opened=true;stage.classList.add("open");setTimeout(function(){stage.style.display="none"},1800)}
+cover.addEventListener("click",openBook);
+cover.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openBook()}});
+
+/* tassel */
+var ts=document.getElementById("tassel"),dw=document.getElementById("datewrap"),sy=0,dy=0,dragging=false;
+function reveal(){dw.classList.add("show")}
+ts.addEventListener("pointerdown",function(e){dragging=true;sy=e.clientY;dy=0;ts.classList.add("drag");ts.setPointerCapture(e.pointerId)});
+ts.addEventListener("pointermove",function(e){if(!dragging)return;dy=Math.max(0,Math.min(80,e.clientY-sy));ts.style.transform="translateY("+dy+"px)"});
+function end(){if(!dragging)return;dragging=false;ts.classList.remove("drag");if(dy>36||dy<6)reveal();ts.style.transform="translateY(0)"}
+ts.addEventListener("pointerup",end);ts.addEventListener("pointercancel",end);
+ts.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();reveal()}});
+
+/* countdown to Hast Melap, 28 Jan 2027, 12:39 PM IST */
+var target=new Date("2027-01-28T12:39:00+05:30").getTime();
+var el={d:document.getElementById("d"),h:document.getElementById("h"),m:document.getElementById("m"),s:document.getElementById("s")};
+function tick(){
+ var diff=target-Date.now();
+ if(diff<=0){document.getElementById("cdlabel").textContent="Today we celebrate!";el.d.textContent=el.h.textContent=el.m.textContent=el.s.textContent="0";return}
+ var s=Math.floor(diff/1000);
+ el.d.textContent=Math.floor(s/86400);
+ el.h.textContent=String(Math.floor(s%86400/3600)).padStart(2,"0");
+ el.m.textContent=String(Math.floor(s%3600/60)).padStart(2,"0");
+ el.s.textContent=String(s%60).padStart(2,"0");
+}
+tick();setInterval(tick,1000);
+
+/* rose petals */
+var cv=document.getElementById("petals"),cx=cv.getContext("2d"),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2);
+function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener("resize",size);
+var cols=["rgba(190,30,60,.55)","rgba(220,70,100,.5)","rgba(160,20,50,.5)","rgba(235,120,140,.5)"];
+var P=[];for(var i=0;i<22;i++)P.push(mk(true));
+function mk(init){return{x:Math.random()*W,y:init?Math.random()*H:-20,s:5+Math.random()*7,vy:.35+Math.random()*.6,sw:Math.random()*6,sp:.01+Math.random()*.02,r:Math.random()*6.28,vr:(Math.random()-.5)*.03,c:cols[i%4]}}
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function draw(){
+ cx.clearRect(0,0,W,H);
+ P.forEach(function(p,k){
+  if(!reduce){p.y+=p.vy;p.sw+=p.sp;p.r+=p.vr;p.x+=Math.sin(p.sw)*.5}
+  if(p.y>H+20){P[k]=mk(false);return}
+  cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;
+  cx.beginPath();cx.moveTo(0,-p.s);cx.bezierCurveTo(p.s,-p.s*.6,p.s*.8,p.s*.8,0,p.s);cx.bezierCurveTo(-p.s*.8,p.s*.8,-p.s,-p.s*.6,0,-p.s);cx.fill();
+  cx.restore();
+ });
+ if(!reduce)requestAnimationFrame(draw);
+}
+draw();
+})();
+</script>
+</body>
+</html>
